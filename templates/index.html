@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield | Message Security Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">ScamShield</div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Detect suspicious messages before you trust them.</h1>
+        <p>Analyze messages for potential scam indicators using a simple security analysis engine.</p>
+    </section>
+
+    <section class="card">
+        <label for="message">Paste your suspicious message</label>
+
+        <textarea
+            id="message"
+            maxlength="5000"
+            placeholder="Paste an SMS, email, WhatsApp message or suspicious text here..."
+        ></textarea>
+
+        <div class="counter" id="counter">0/5000</div>
+
+        <button onclick="analyzeMessage()">Analyze Message</button>
+    </section>
+
+    <section class="card" id="result">
+
+        <div class="result-header">
+            <div>
+                <h2>Analysis Results</h2>
+            </div>
+
+            <span id="riskBadge" class="risk-badge">LOW</span>
+        </div>
+
+        <div class="score" id="score">0/100</div>
+
+        <div class="progress">
+            <div id="scoreFill"></div>
+        </div>
+
+        <h3>Detected Indicators</h3>
+        <ul id="findings"></ul>
+
+        <div class="url-box">
+            <h3>Detected URLs</h3>
+            <ul id="urls"></ul>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    ScamShield is an educational prototype. Results are heuristic estimates and do not guarantee that a message is safe or fraudulent.
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
